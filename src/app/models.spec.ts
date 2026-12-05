@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { SEED_ROUTES, regionOf } from './data/seed';
+import { REGIONS, REGION_FLAGS, SEED_ROUTES, regionOf, routeFlags } from './data/seed';
 import { publicVersion, routeContent, routeDays, routeIssues, stopStay, workingVersion } from './models';
 import { routeSketch } from './ui/route-card';
 import { crowdedRun, placeNotes, separate, sketchPath } from './ui/route-map';
@@ -47,6 +47,15 @@ describe('regionOf', () => {
   it('toda parada de las rutas de muestra tiene región (si no, desaparece de la home)', () => {
     const sin = SEED_ROUTES.flatMap((r) => r.stops.map((s) => s.name)).filter((n) => !regionOf(n));
     expect(sin).toEqual([]);
+  });
+
+  it('la ruta europea muestra la bandera de cada país que visita, sin repetir', () => {
+    expect(routeFlags(SEED_ROUTES.find((r) => r.id === 'europa-de-paris-a-budapest')!.stops)).toEqual(['fr', 'be', 'nl', 'cz', 'at', 'hu']);
+    expect(routeFlags([{ name: 'Mérida' }, { name: 'Tulum' }, { name: 'Lugar sin región' }])).toEqual(['mx']);
+  });
+
+  it('toda región tiene bandera', () => {
+    expect(Object.keys(REGIONS).filter((r) => !REGION_FLAGS[r]?.length)).toEqual([]);
   });
 });
 

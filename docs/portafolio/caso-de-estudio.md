@@ -70,7 +70,7 @@ También se verificó el foco al navegar entre páginas, el cierre de diálogos 
 
 ## Resultado y límites
 
-La demo funciona de extremo a extremo: siete rutas de muestra, seis publicadas y una en borrador. Trece pruebas automáticas verifican reglas de publicación, trazo y notas del mapa.
+La demo funciona de extremo a extremo: 18 rutas de muestra (por México, otros 10 países y un recorrido por varios países de Europa): 17 publicadas y una en borrador. Quince pruebas automáticas verifican reglas de publicación, trazo y notas del mapa.
 
 - Sin reservas, precios, pagos ni agencia real detrás.
 - Los datos no se comparten entre navegadores ni dispositivos.

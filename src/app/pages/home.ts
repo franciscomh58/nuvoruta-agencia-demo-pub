@@ -1,7 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { PHOTOS } from '../data/photos';
-import { REGIONS, regionOf } from '../data/seed';
+import { REGIONS, REGION_FLAGS, regionOf } from '../data/seed';
+import { Flags } from '../ui/flags';
 import { CATEGORIES } from '../models';
 import { RouteStore } from '../store';
 import { Icon } from '../ui/icon';
@@ -11,7 +12,7 @@ import { RouteMap } from '../ui/route-map';
 @Component({
   selector: 'nv-home',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, Icon, RouteCard, RouteMap],
+  imports: [RouterLink, Icon, RouteCard, RouteMap, Flags],
   template: `
     <!-- Hero: texto fuera de la fotografía; la nota de cuaderno adelanta el mapa ilustrado -->
     <section class="wrap grid items-center gap-x-8 gap-y-10 pt-8 pb-20 lg:grid-cols-12 lg:pt-14 lg:pb-24">
@@ -129,7 +130,10 @@ import { RouteMap } from '../ui/route-map';
         @for (g of regions(); track g.name) {
           <li class="border-t-2 border-dashed border-line py-4">
             <a [routerLink]="['/rutas']" [queryParams]="{ q: g.name }" class="group flex min-h-11 items-center justify-between gap-3">
-              <span class="font-heading text-lg font-bold text-petrol decoration-2 underline-offset-4 group-hover:underline">{{ g.name }}</span>
+              <span class="flex items-center gap-2">
+                <nv-flags [codes]="g.flags" />
+                <span class="font-heading text-lg font-bold text-petrol decoration-2 underline-offset-4 group-hover:underline">{{ g.name }}</span>
+              </span>
               <span class="flex flex-none items-center gap-1 text-ui font-semibold text-turq-strong">{{ g.routes === 1 ? '1 ruta' : g.routes + ' rutas' }}<nv-icon name="arrow-right" [size]="16" /></span>
             </a>
             <!-- Cada lugar va pegado a su «·»: el separador nunca abre un renglón -->
@@ -210,6 +214,7 @@ export class Home {
     return Object.keys(REGIONS)
       .map((name) => ({
         name,
+        flags: REGION_FLAGS[name] ?? [],
         places: [...new Set(published.flatMap((r) => r.stops.map((s) => s.name)))]
           .filter((p) => regionOf(p) === name)
           .sort((a, b) => a.localeCompare(b, 'es')),

@@ -2,7 +2,8 @@ import { scrollMotion } from '../motion';
 import { ChangeDetectionStrategy, Component, ElementRef, computed, effect, inject, input, signal, untracked, viewChild } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { PHOTOS } from '../data/photos';
-import { PLACES, PLACE_PHOTOS } from '../data/seed';
+import { PLACES, PLACE_PHOTOS, placeFlag } from '../data/seed';
+import { Flags } from '../ui/flags';
 import {
   CATEGORIES, Category, RouteIssue, Stop, TRANSPORTS, TravelRoute, categoryLabel, publicVersion, routeContent, routeIssues, stopStay, workingVersion,
 } from '../models';
@@ -19,7 +20,7 @@ type ConfirmKind = 'retirar' | 'descartar' | 'salir';
 @Component({
   selector: 'nv-agent-editor',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, Icon, RouteMap],
+  imports: [RouterLink, Icon, RouteMap, Flags],
   host: { '(window:beforeunload)': 'onUnload($event)', '(window:keydown)': 'onKey($event)' },
   template: `
     @if (draft(); as r) {
@@ -163,7 +164,10 @@ type ConfirmKind = 'retirar' | 'descartar' | 'salir';
                           (click)="selected.set(selected() === s.id ? null : s.id)" [attr.aria-expanded]="selected() === s.id">
                           <span class="nv-stop flex-none" [class.is-selected]="selected() === s.id">{{ i + 1 }}</span>
                           <span class="min-w-0">
-                            <span class="block truncate font-semibold text-petrol-deep">{{ s.name || 'Parada sin nombre' }}</span>
+                            <span class="flex min-w-0 items-center gap-2">
+                              @if (flag(s.name); as f) { <nv-flags [codes]="[f]" /> }
+                              <span class="truncate font-semibold text-petrol-deep">{{ s.name || 'Parada sin nombre' }}</span>
+                            </span>
                             <span class="flex flex-wrap items-center gap-x-2 text-caption text-muted">
                               {{ stay(r.stops, i) }} · {{ label(s.category) }}
                               @if (!s.name.trim() || !s.activity.trim()) {
@@ -362,6 +366,7 @@ export class AgentEditor {
   protected readonly categories = CATEGORIES;
   protected readonly transports = TRANSPORTS;
   protected readonly places = PLACES;
+  protected readonly flag = placeFlag;
   /** Fotos para la portada: primero las de las paradas de esta ruta. */
   protected readonly coverOptions = computed(() => {
     const own = new Set(this.draft()?.stops.map((s) => s.photo));

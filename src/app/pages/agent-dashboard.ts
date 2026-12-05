@@ -4,11 +4,13 @@ import { photo } from '../data/photos';
 import { TravelRoute, daysLabel, routeDays, routeIssues, workingVersion } from '../models';
 import { RouteStore } from '../store';
 import { Icon } from '../ui/icon';
+import { Flags } from '../ui/flags';
+import { routeFlags } from '../data/seed';
 
 @Component({
   selector: 'nv-agent-dashboard',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, Icon],
+  imports: [RouterLink, Icon, Flags],
   template: `
     <div class="wrap py-10">
       <div class="flex flex-wrap items-end justify-between gap-4">
@@ -41,6 +43,7 @@ import { Icon } from '../ui/icon';
               <div class="min-w-0">
                 <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
                   <h2 class="text-lg">{{ row.route.title || 'Ruta sin título' }}</h2>
+                  @if (row.flags.length) { <nv-flags [codes]="row.flags" /> }
                   @if (row.route.status === 'publicado') {
                     <span class="badge badge-published"><nv-icon name="published" [size]="14" />Publicada</span>
                     @if (row.route.draft) {
@@ -116,7 +119,7 @@ export class AgentDashboard {
   protected readonly rows = computed(() =>
     this.store.routes().map((route) => {
       const d = routeDays(route);
-      return { route, updated: new Date(route.updatedAt).toLocaleDateString('es-MX', { day: 'numeric', month: 'short', year: 'numeric' }), cover: photo(route.cover), days: d ? daysLabel(d) : '', issues: route.status === 'borrador' ? routeIssues(route).length : 0 };
+      return { route, updated: new Date(route.updatedAt).toLocaleDateString('es-MX', { day: 'numeric', month: 'short', year: 'numeric' }), cover: photo(route.cover), flags: routeFlags(route.stops), days: d ? daysLabel(d) : '', issues: route.status === 'borrador' ? routeIssues(route).length : 0 };
     }),
   );
   protected readonly summary = computed(() => {

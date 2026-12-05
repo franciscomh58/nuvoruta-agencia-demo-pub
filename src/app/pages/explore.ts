@@ -17,7 +17,7 @@ const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCa
   template: `
     <div class="wrap pt-10 pb-8">
       <h1 class="text-headline sm:text-page-title">Explorar rutas</h1>
-      <p class="mt-2 text-muted">Recorridos de muestra por México. Filtra por destino, estilo o duración.</p>
+      <p class="mt-2 text-muted">Recorridos de muestra por México y el mundo. Filtra por destino, estilo o duración.</p>
 
       <search class="block" aria-label="Buscar y filtrar rutas">
       <form class="mt-8 max-w-xl" (submit)="$event.preventDefault()">
@@ -136,8 +136,9 @@ export class Explore {
 
   protected readonly categories = CATEGORIES;
   protected readonly durations = [
-    { id: 'corta', label: 'Hasta 4 días' },
-    { id: 'larga', label: '5 días o más' },
+    { id: 'corta', label: 'Hasta 6 días', min: 1, max: 6 },
+    { id: 'media', label: '7 a 10 días', min: 7, max: 10 },
+    { id: 'larga', label: 'Más de 10 días', min: 11, max: Infinity },
   ];
   protected readonly views = [
     { id: 'lista', label: 'Lista' },
@@ -164,13 +165,13 @@ export class Explore {
   protected readonly results = computed(() => {
     const q = norm(this.query().trim());
     const styles = this.styles();
-    const duration = this.duration();
+    const duration = this.durations.find((x) => x.id === this.duration());
     return this.store.published().filter((r) => {
       const d = routeDays(r);
       return (
         (!q || norm([r.title, r.summary, ...r.stops.flatMap((s) => [s.name, regionOf(s.name)])].join(' ')).includes(q)) &&
         (!styles.length || styles.some((c) => r.style === c || r.stops.some((s) => s.category === c))) &&
-        (!duration || (duration === 'corta' ? d <= 4 : d >= 5))
+        (!duration || (d >= duration.min && d <= duration.max))
       );
     });
   });

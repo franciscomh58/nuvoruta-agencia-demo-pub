@@ -2,7 +2,8 @@ import { Injectable, computed, signal } from '@angular/core';
 import { SEED_ROUTES } from './data/seed';
 import { QuoteRequest, TravelRoute } from './models';
 
-const ROUTES_KEY = 'nuvoruta.routes.v1';
+// v2: rutas internacionales; quien tenía v1 guardado vuelve a ver los datos de muestra completos.
+const ROUTES_KEY = 'nuvoruta.routes.v2';
 const AGENT_KEY = 'nuvoruta.agent';
 const QUOTES_KEY = 'nuvoruta.quotes.v1';
 

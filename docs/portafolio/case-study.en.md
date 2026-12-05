@@ -70,7 +70,7 @@ Focus when moving between pages, closing dialogs with Esc, and the reduced motio
 
 ## Outcome and limitations
 
-The demo works end to end: seven sample routes, six published and one draft. Thirteen automated tests verify rules for publishing, the route stroke and map notes.
+The demo works end to end: 18 sample routes (in Mexico, 10 other countries and a multi-country tour of Europe): 17 published and one draft. Fifteen automated tests verify rules for publishing, the route stroke and map notes.
 
 - No bookings, prices, payments or real agency behind it.
 - Data is not shared across browsers or devices.

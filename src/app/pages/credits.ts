@@ -15,6 +15,11 @@ import { PHOTOS } from '../data/photos';
         Los trazos de ruta son ilustrativos y propios de este demo.
       </p>
 
+      <h2 class="mt-10 text-2xl">Banderas</h2>
+      <p class="mt-3 max-w-[70ch]">
+        Banderas de <a class="link" href="https://flagpedia.net/" target="_blank" rel="noopener">Flagpedia</a>, de dominio público.
+      </p>
+
       <h2 class="mt-10 text-2xl">Fotografía</h2>
       <p class="mt-3 max-w-[70ch]">
         Las fotografías provienen de Wikimedia Commons y se muestran sin modificaciones, bajo la licencia indicada en cada una.
