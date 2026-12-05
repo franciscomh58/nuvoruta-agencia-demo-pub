@@ -1,0 +1,12 @@
+{
+  "slug": "nuvoruta",
+  "title": "Nuvoruta",
+  "summary": {
+    "es": "Demo de agencia de viajes con rutas dibujadas sobre mapas y un editor para agentes.",
+    "en": "A travel agency demo with routes drawn on maps and an editor for agents."
+  },
+  "tags": ["Angular", "TypeScript", "Tailwind CSS", "Leaflet", "Esri", "OpenStreetMap"],
+  "type": "app",
+  "status": "terminado",
+  "color": ["#F3E9D7", "#2CB1A1", "#1F4E5F"]
+}

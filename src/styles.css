@@ -1,0 +1,318 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/manrope';
+@import '@fontsource-variable/inter';
+@import 'leaflet/dist/leaflet.css';
+
+/* Tokens de identidad.md §11 */
+@theme {
+  --color-petrol: #1f4e5f;
+  --color-petrol-deep: #173c49;
+  --color-turq: #2cb1a1;
+  --color-turq-strong: #146d65;
+  --color-sand: #f3e9d7;
+  --color-sand-deep: #e3d3b5;
+  --color-coral: #f28c6b;
+  --color-coral-strong: #8e3b26;
+  --color-ink: #2f3a40;
+  --color-muted: #50636a;
+  --color-page: #f8faf8;
+  --color-line: #c5d6d5;
+  --color-on-petrol: #d3e3e4;
+
+  --font-heading: 'Manrope Variable', system-ui, sans-serif;
+  --font-body: 'Inter Variable', system-ui, sans-serif;
+  /* Escala tipográfica (DESIGN.md): un paso por rol; móvil un paso abajo */
+  --text-display: 3.75rem;           /* H1 del hero */
+  --text-display--line-height: 1.12;
+  --text-page-title: 2.5rem;         /* H1 de página («page» a secas choca con --color-page) */
+  --text-page-title--line-height: 1.12;
+  --text-headline: 2rem;             /* H2 de sección; H1 de página en móvil */
+  --text-headline--line-height: 1.2;
+  --text-headline-sm: 1.75rem;       /* H2 de sección en móvil */
+  --text-headline-sm--line-height: 1.2;
+  --text-ui: 0.9375rem;              /* controles segmentados y navegación secundaria */
+  --text-ui--line-height: 1.4;
+  --text-caption: 0.8125rem;         /* etiquetas, sellos y notas del mapa */
+  --text-caption--line-height: 1.35;
+
+  --radius-control: 12px;
+  --radius-card: 16px;
+
+  --shadow-card: 0 1px 2px rgb(31 78 95 / 0.06), 0 10px 24px -14px rgb(31 78 95 / 0.22);
+  --shadow-float: 0 2px 4px rgb(31 78 95 / 0.08), 0 18px 40px -18px rgb(31 78 95 / 0.35);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    @media (prefers-reduced-motion: no-preference) { scroll-behavior: smooth; }
+    scroll-padding-top: 5.5rem;
+    scrollbar-color: var(--color-line) var(--color-page);
+  }
+  body {
+    background: var(--color-page);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.6;
+    caret-color: var(--color-turq-strong);
+    font-size-adjust: from-font; /* el respaldo del sistema ocupa lo mismo que Inter: sin saltos al cargar */
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    font-size-adjust: from-font; /* se recalcula con Manrope; heredado traería la proporción de Inter */
+    color: var(--color-petrol);
+    text-wrap: balance;
+  }
+  h1 { font-weight: 800; letter-spacing: -0.025em; line-height: 1.12; }
+  h2 { font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+  h3 { font-weight: 700; line-height: 1.3; }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--color-sand-deep); color: var(--color-petrol-deep); }
+  :focus-visible {
+    outline: 2px solid var(--color-turq-strong);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  button, [role='tab'], summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: 1rem;
+    @media (width >= 640px) { padding-inline: 1.5rem; }
+    @media (width >= 1024px) { padding-inline: 2rem; }
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.5rem 1.25rem;
+    border: 1.5px solid transparent;
+    border-radius: var(--radius-control);
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1.2;
+    text-decoration: none;
+    transition: background-color 180ms, border-color 180ms, color 180ms;
+    @media (prefers-reduced-motion: no-preference) {
+      transition: background-color 180ms, border-color 180ms, color 180ms, transform 180ms var(--ease-out-expo);
+    }
+  }
+  .btn:active:not(:disabled) { transform: translateY(1px); }
+  .btn:disabled { opacity: 0.55; }
+  .btn-primary { background: var(--color-petrol); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: var(--color-petrol-deep); }
+  .btn-secondary { background: #fff; color: var(--color-petrol); border-color: var(--color-petrol); }
+  .btn-secondary:hover:not(:disabled) { background: var(--color-sand); }
+  .btn-inverse { background: #fff; color: var(--color-petrol); }
+  .btn-inverse:hover { background: var(--color-sand); }
+  .btn-danger { background: #fff; color: var(--color-coral-strong); border-color: var(--color-coral-strong); }
+  .btn-danger:hover { background: #fbeee9; }
+  /* Eliminar en listas: neutro en reposo, coral sólo al apuntarlo (evita una columna de alarmas). */
+  .btn-quiet-danger { background: #fff; color: var(--color-muted); border-color: var(--color-line); }
+  .btn-quiet-danger:hover, .btn-quiet-danger:focus-visible { color: var(--color-coral-strong); border-color: var(--color-coral-strong); background: #fbeee9; }
+  .btn-sm { min-height: 44px; padding: 0.375rem 0.875rem; font-size: 0.875rem; }
+  .btn-icon { width: 44px; padding: 0; flex: none; }
+  @media (width < 640px) { .max-sm\:btn-icon { width: 44px; padding: 0; flex: none; } }
+
+  .link {
+    color: var(--color-turq-strong);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+  }
+  .link:hover { text-decoration-thickness: 2.5px; }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 44px;
+    padding: 0.375rem 1rem;
+    border: 1.5px solid var(--color-muted);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--color-ink);
+    font-size: var(--text-ui);
+    font-weight: 500;
+    transition: background-color 180ms, color 180ms, border-color 180ms;
+  }
+  .chip:hover { border-color: var(--color-petrol); background: var(--color-sand); }
+  .chip[aria-pressed='true'] { background: var(--color-petrol); border-color: var(--color-petrol); color: #fff; font-weight: 600; }
+
+  .card {
+    background: #fff;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Nota de cuaderno: recuadro arena con imperfección mínima y controlada */
+  .note {
+    background: var(--color-sand);
+    border: 1.5px solid var(--color-petrol);
+    border-radius: 18px 26px 15px 23px / 24px 15px 27px 17px;
+    color: var(--color-petrol-deep);
+  }
+
+  .field { display: grid; gap: 0.375rem; }
+  .field > label, .label { font-size: 0.875rem; font-weight: 600; color: var(--color-ink); }
+  .input {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.5rem 0.75rem;
+    border: 1.5px solid var(--color-muted);
+    border-radius: var(--radius-control);
+    background: #fff;
+    color: var(--color-ink);
+    font-size: 1rem;
+  }
+  .input::placeholder { color: var(--color-muted); }
+  .input:hover { border-color: var(--color-petrol); }
+  .input[aria-invalid='true'] { border-color: var(--color-coral-strong); border-width: 2px; }
+  .hint { font-size: 0.875rem; color: var(--color-muted); }
+  .error-text { display: flex; gap: 0.375rem; align-items: flex-start; font-size: 0.875rem; font-weight: 600; color: var(--color-coral-strong); }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.25rem 0.625rem;
+    border: 1.5px solid currentColor;
+    border-radius: 999px;
+    font-size: var(--text-caption);
+    font-weight: 600;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+  .badge-published { color: var(--color-turq-strong); background: #eef7f5; }
+  .badge-draft { color: var(--color-muted); background: #fff; border-style: dashed; }
+  .badge-incomplete { color: var(--color-coral-strong); background: #fbeee9; }
+
+  /* Separador con trazo de ruta */
+  .route-rule {
+    height: 2px;
+    border: 0;
+    background: repeating-linear-gradient(90deg, var(--color-line) 0 10px, transparent 10px 18px);
+  }
+}
+
+/* Trazo inicial de ruta: una vez, 650 ms, sin ocultar contenido.
+   Movimiento reducido (identidad.md §11): el estado final sin animar; cada pieza opta por moverse. */
+@keyframes draw-route {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+.draw-route {
+  @media (prefers-reduced-motion: no-preference) {
+    stroke-dasharray: 1;
+    animation: draw-route 650ms var(--ease-out-expo) both;
+  }
+}
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.rise-in {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: rise-in 280ms var(--ease-out-expo) both;
+  }
+}
+
+/* Transiciones de vista: con movimiento reducido el cambio es inmediato */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
+/* Diálogos modales: el scroll no se encadena a la página de fondo */
+dialog:modal { overscroll-behavior: contain; }
+dialog::backdrop { overflow: hidden; overscroll-behavior: contain; }
+
+/* ---------- Mapa: «rutas dibujadas» ---------- */
+.leaflet-container {
+  background: #f1ece1;
+  font-family: var(--font-body);
+  border-radius: inherit;
+}
+.leaflet-tile-pane { filter: sepia(0.18) saturate(0.85); }
+.leaflet-container a { color: var(--color-turq-strong); }
+.leaflet-control-attribution { font-size: 11px; color: var(--color-ink); }
+.leaflet-bar a { width: 44px !important; height: 44px !important; line-height: 44px !important; color: var(--color-petrol) !important; }
+.nv-map-editable { cursor: crosshair; }
+
+.nv-stop-icon { display: grid; place-items: center; background: none; border: 0; }
+/* Pictograma de experiencia junto al nodo: complementa; nombre y categoría van en el título y la lista */
+.nv-stop-pic {
+  position: absolute;
+  left: calc(50% + 7px);
+  top: calc(50% + 5px);
+  display: grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  border: 1.5px solid var(--color-petrol);
+  border-radius: 50%;
+  background: var(--color-sand);
+  color: var(--color-petrol);
+  pointer-events: none;
+}
+.nv-stop-pic svg { width: 12px; height: 12px; }
+.nv-stop.is-mini { width: 24px; height: 24px; border-width: 2px; }
+/* Número de ruta (explorador): esquina redondeada para no confundirse con el círculo de parada */
+.nv-stop.is-route { border-radius: 9px; }
+.nv-stop.is-lit { background: var(--color-sand); transform: scale(1.12); }
+.nv-stop.is-mini svg { width: 14px; height: 14px; }
+.nv-stop {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 2.5px solid var(--color-petrol);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--color-petrol);
+  font: 700 14px/1 var(--font-heading);
+  box-shadow: 0 2px 6px -2px rgb(31 78 95 / 0.5);
+  transition: background-color 180ms;
+  @media (prefers-reduced-motion: no-preference) {
+    transition: transform 180ms var(--ease-out-expo), background-color 180ms;
+  }
+}
+.nv-stop-icon:hover .nv-stop { transform: scale(1.1); }
+.nv-stop.is-selected {
+  width: 38px;
+  height: 38px;
+  background: var(--color-petrol);
+  color: #fff;
+  font-size: 16px;
+  outline: 3px solid var(--color-coral);
+  outline-offset: 2px;
+}
+.nv-stop-icon:focus-visible { outline: none; }
+.nv-stop-icon:focus-visible .nv-stop { outline: 3px solid var(--color-turq-strong); outline-offset: 3px; }
+
+.leaflet-tooltip.nv-note {
+  padding: 3px 9px;
+  background: var(--color-sand);
+  border: 1.5px solid var(--color-petrol);
+  border-radius: 13px 19px 11px 17px / 17px 11px 19px 12px;
+  color: var(--color-petrol-deep);
+  font: 600 var(--text-caption)/1.35 var(--font-body);
+  box-shadow: none;
+  white-space: nowrap;
+}
+.leaflet-tooltip.nv-note::before { display: none; }
+.nv-note svg { display: inline-block; width: 15px; height: 15px; margin-right: 4px; vertical-align: -2px; }
+
