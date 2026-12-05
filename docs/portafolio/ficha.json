@@ -2,6 +2,7 @@
   "slug": "nuvoruta",
   "repo": "franciscomh58/nuvoruta-agencia-demo-pub",
   "branch": "master",
+  "demo": "https://demo-nuvoruta.fmejiadev.com/",
   "title": "Nuvoruta",
   "summary": {
     "es": "Demo de agencia de viajes con rutas dibujadas sobre mapas y un editor para agentes.",

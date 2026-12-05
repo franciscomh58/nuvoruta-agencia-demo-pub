@@ -8,7 +8,7 @@ Proyecto ficticio de portafolio para descubrir rutas de viaje por México y dise
 
 ## Demo y presentación del proyecto
 
-[Caso de estudio (ES)](docs/portafolio/caso-de-estudio.md) · [Case study (EN)](docs/portafolio/case-study.en.md) · [Ficha para portafolio](docs/portafolio/tarjeta.md)
+[Ver demo](https://demo-nuvoruta.fmejiadev.com/) · [Caso de estudio (ES)](docs/portafolio/caso-de-estudio.md) · [Case study (EN)](docs/portafolio/case-study.en.md) · [Ficha para portafolio](docs/portafolio/tarjeta.md)
 
 ![Portada de Nuvoruta con buscador y una ruta dibujada sobre el mapa.](docs/portafolio/capturas/nuvoruta-portada.webp)
 

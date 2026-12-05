@@ -2,7 +2,7 @@
 
 Nuvoruta es una demo de agencia digital de viajes para quienes descubren rutas y para los agentes que las crean. Permite recorrer un viaje parada por parada sobre un mapa ilustrado, pedir una cotización simulada y editar o publicar rutas. La marca, las rutas y las actividades son de muestra.
 
-[Ver código](https://github.com/franciscomh58/nuvoruta-agencia-demo-pub)
+[Ver demo](https://demo-nuvoruta.fmejiadev.com/) · [Ver código](https://github.com/franciscomh58/nuvoruta-agencia-demo-pub)
 
 ![Portada con buscador y una ruta dibujada](capturas/nuvoruta-portada.webp)
 

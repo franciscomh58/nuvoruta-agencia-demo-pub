@@ -8,10 +8,6 @@
 
 Francisco incorporará los datos de `ficha.json` y ejecutará la sincronización desde su portafolio.
 
-## Pendiente
-
-- **Demo:** cuando se publique, añadir `"demo"` a `ficha.json` y «Ver demo» (EN: «View demo») antes de «Ver código» en ambos casos y en la tarjeta, con enlace absoluto.
-
 El caso no afirma responsabilidades personales ni plazos porque no están registrados. Por eso describe las decisiones de forma impersonal.
 
 ## Formato
@@ -45,4 +41,4 @@ El registro canónico de fotografías es [src/app/data/photos.ts](../../src/app/
 
 ## Límites de verificación
 
-El 2026-12-02 se comprobaron la compilación, las 12 pruebas y la carga sin errores de consola de las vistas capturadas. Las revisiones de accesibilidad citadas en el caso son las registradas en noviembre de 2026; no se repitieron. No se ha verificado ninguna publicación.
+El 2026-12-02 se comprobaron la compilación, las 12 pruebas y la carga sin errores de consola de las vistas capturadas. Las revisiones de accesibilidad citadas en el caso son las registradas en noviembre de 2026; no se repitieron. El 2026-12-05 la demo publicada respondió con la portada de Nuvoruta; las capturas siguen siendo las locales del 2026-12-02.

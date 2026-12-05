@@ -2,7 +2,7 @@
 
 Nuvoruta is a digital travel agency demo for people discovering routes and for the agents who create them. It lets visitors follow a trip stop by stop on an illustrated map, request a simulated quote, and edit or publish routes. The brand, routes and activities are sample content.
 
-[View code](https://github.com/franciscomh58/nuvoruta-agencia-demo-pub)
+[View demo](https://demo-nuvoruta.fmejiadev.com/) · [View code](https://github.com/franciscomh58/nuvoruta-agencia-demo-pub)
 
 ![Home page with search and a hand-drawn route](capturas/nuvoruta-portada.webp)
 
