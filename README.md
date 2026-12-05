@@ -1,50 +1,68 @@
-# nuvoruta-agencia-demo
+# Nuvoruta · demo de agencia de viajes
 
-Agencia digital de viajes que facilita descubrir, explorar y planear experiencias. **Cada viaje abre un mundo.**
+![Nuvoruta](public/logos/nuvoruta/nuvoruta-principal.svg)
 
-Demo funcional con dos experiencias:
+[Logos de marca en SVG y PNG y guía de uso](docs/marca/README.md).
 
-- **Viajero:** home, explorador con filtros y vista lista/mapa, detalle de ruta (mapa ilustrado, itinerario por día, galería) y solicitud de cotización simulada.
-- **Agente:** acceso demo sin contraseña, panel «Mis rutas», editor con mapa (agregar, reordenar y editar paradas), borrador, «Ver como viajero» y publicación con validación.
+Proyecto ficticio de portafolio para descubrir rutas de viaje por México y diseñarlas. Los viajeros recorren cada ruta parada por parada sobre un mapa ilustrado y piden una cotización simulada; los agentes crean, editan y publican rutas. Nuvoruta, sus rutas y sus actividades son de muestra.
 
-No hay backend: rutas, sesión de agente y cotizaciones se guardan en `localStorage` del navegador. Todos los datos son de muestra.
+## Demo y presentación del proyecto
 
-## Desarrollo
+[Caso de estudio (ES)](docs/portafolio/caso-de-estudio.md) · [Case study (EN)](docs/portafolio/case-study.en.md) · [Ficha para portafolio](docs/portafolio/tarjeta.md)
 
-Requiere Node 22.22+ o 24.15+.
+![Portada de Nuvoruta con buscador y una ruta dibujada sobre el mapa.](docs/portafolio/capturas/nuvoruta-portada.webp)
 
-```bash
-npm install
-```
+El [paquete de presentación](docs/portafolio/README.md) reúne el caso de estudio bilingüe, una ficha del proyecto, [ficha.json](docs/portafolio/ficha.json) y cuatro capturas locales de la interfaz. Describe el recorrido, las decisiones técnicas y los límites de la demostración.
 
-```bash
+## La experiencia
+
+- Explorador con búsqueda por destino o región y filtros por estilo y duración, en lista o mapa.
+- Detalle de ruta con mapa ilustrado, itinerario por día y galería.
+- Solicitud de cotización simulada, sin precios ni reservas.
+- Área de agente con editor de paradas sobre el mapa, borrador, vista previa como viajero y publicación.
+
+## Stack
+
+Angular 22 standalone, TypeScript y Tailwind CSS 4, con renderizado del lado del cliente (CSR) y carga de código por ruta. El mapa usa Leaflet con la base Esri World Light Gray (sin clave de API) y datos de OpenStreetMap; el trazo y las notas del recorrido son propios. La identidad visual está en [identidad.md](identidad.md) y el sistema de diseño implementado, en [DESIGN.md](DESIGN.md).
+
+## Requisitos y ejecución
+
+Requiere Node.js 22.22+ o 24.15+; comprobado con Node.js 24 y npm 11.
+
+```powershell
+npm ci
 npm start
 ```
 
-Abre http://localhost:4200.
+Abre <http://localhost:4200/>. Para verificar cambios:
 
-```bash
-npm test
-```
-
-## Despliegue
-
-```bash
+```powershell
+npm test -- --watch=false
 npm run build
 ```
 
-El sitio estático queda en `dist/nuvoruta/browser`. El destino es **Azure Static Web Apps**: `public/staticwebapp.config.json` ya va en esa carpeta y redirige cualquier ruta de la SPA a `index.html`.
+El sitio estático queda en `dist/nuvoruta/browser`. [`public/staticwebapp.config.json`](public/staticwebapp.config.json) redirige las rutas de la aplicación a `index.html` en Azure Static Web Apps; otro alojamiento necesita una regla equivalente.
 
-En el flujo de despliegue de Static Web Apps: `app_location: "/"`, `output_location: "dist/nuvoruta/browser"`.
+## Rutas
 
-## Contenido externo
+- `/`: portada, rutas destacadas y destinos por región.
+- `/rutas`: explorador de rutas en lista o mapa.
+- `/rutas/<id>`: detalle de cada ruta y solicitud de cotización.
+- `/agentes`: acceso de demostración para agentes, sin contraseña.
+- `/agente` y `/agente/rutas/<id>`: panel «Mis rutas» y editor de ruta.
+- `/creditos`: autoría y licencias de fotografías y mapas.
+- Las rutas desconocidas muestran una página 404.
 
-- Mapa: Leaflet con base Esri World Light Gray (sin clave de API) y datos de OpenStreetMap.
-- Fotografía: Wikimedia Commons, enlazada desde su servidor; créditos y licencias en `/creditos`.
+## Límites de la demo
 
-## Documentación
+No hay backend, reservas, precios, pagos ni agencia real. Las rutas, la sesión de agente y las cotizaciones se guardan sólo en el navegador y no se comparten entre dispositivos. El acceso de agente es una simulación pública, sin autenticación real. No introduzcas datos personales reales.
 
-- Identidad de marca: [identidad.md](identidad.md)
-- Guía de recursos de marca: [docs/marca/README.md](docs/marca/README.md)
-- Caso de estudio y portafolio: [docs/portafolio/README.md](docs/portafolio/README.md)
-- Sistema de diseño implementado: [DESIGN.md](DESIGN.md)
+Los trazos del mapa son recorridos ilustrativos, no indicaciones de navegación ni tiempos de traslado. El mapa y las fotografías dependen de servicios externos: las fotos se enlazan desde Wikimedia Commons con su crédito y licencia en `/creditos`, y los términos de uso de la base cartográfica deben revisarse antes de un uso comercial.
+
+El símbolo de la marca es un boceto conceptual, no un logotipo definitivo. No se declara una licencia general de código ni de marca.
+
+## Apóyame
+
+Si te gusta este proyecto, puedes invitarme a un café:
+
+<a href="https://www.buymeacoffee.com/fmejiadev" target="_blank" rel="noopener noreferrer"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" width="150" height="40"></a>

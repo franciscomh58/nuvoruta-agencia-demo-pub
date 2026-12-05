@@ -8,12 +8,9 @@
 
 Francisco incorporará los datos de `ficha.json` y ejecutará la sincronización desde su portafolio.
 
-## Al publicar este repositorio
+## Pendiente
 
-`ficha.json` todavía no lleva `repo`, `branch` ni `demo`, y el caso no tiene enlaces «Ver demo» · «Ver código»: se completan cuando existan la dirección de este repositorio y la de la demo.
-
-- Añadir a `ficha.json` `repo` (`usuario/nombre`), la rama que contiene `docs/portafolio/` y `"demo"`.
-- En ambos casos, antes de la portada, y en la tarjeta: «Ver demo» · «Ver código» (EN: «View demo» · «View code») con enlaces absolutos.
+- **Demo:** cuando se publique, añadir `"demo"` a `ficha.json` y «Ver demo» (EN: «View demo») antes de «Ver código» en ambos casos y en la tarjeta, con enlace absoluto.
 
 El caso no afirma responsabilidades personales ni plazos porque no están registrados. Por eso describe las decisiones de forma impersonal.
 
